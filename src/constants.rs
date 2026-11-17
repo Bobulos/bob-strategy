@@ -1,0 +1,1 @@
+pub const martian_sprite: usize = 3;
