@@ -13,6 +13,7 @@ use bob_engine::runtime::rendering::sprite_rendering::{SpriteAnimation, SpriteSh
 
 use crate::constants;
 
+
 pub struct MartianTrooperTemplate {   
     martian_binder: SpriteSheetBinder,
 }

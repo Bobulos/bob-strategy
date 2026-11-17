@@ -1,5 +1,5 @@
 use bob_engine::runtime::assets::AssetStore;
-use bob_engine::runtime::Engine;
+use bob_engine::runtime::{Engine, ecs::entities::Entities};
 use bob_engine::runtime::ecs::{SystemGroup, system_group};
 use bob_engine::*;
 
@@ -14,12 +14,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Bootstrap
     let mut engine = Engine::new();
-    engine.entities
+    add_templates(&mut engine);
     bootstrap_gameplay_systems(&mut engine);
     // Do this last
     let mut app = App::new(engine, AppContext::new((800,600), false), build_asset_store());
     event_loop.run_app(&mut app)?;
     Ok(())
+}
+fn add_templates(engine: &mut Engine) {
+    engine.entities.add_template("m_trooper", std::sync::Arc::new(units::martian_trooper::MartianTrooperTemplate::new()));
 }
 
 const GAMEPLAY_LOGIC: &str = "gameplay_logic";

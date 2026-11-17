@@ -1,15 +1,10 @@
 use bob_engine::runtime::assets::AssetHandle;
+use bob_engine::runtime::ecs::Entity;
 use bob_engine::runtime::ecs::SystemBase;
 use bob_engine::runtime::ecs::DynamicWorld;
+use bob_engine::runtime::ecs::Template;
 use bob_engine::runtime::ecs::core_components::Transform;
-use bob_engine::runtime::math::Float2;
-use bob_engine::runtime::rendering::BatchHandle;
-use bob_engine::runtime::rendering::PipelineKey;
-use bob_engine::runtime::rendering::sprite_rendering::components::Sprite;
-use bob_engine::runtime::assets::AssetHandle;
-use bob_engine::runtime::ecs::SystemBase;
-use bob_engine::runtime::ecs::DynamicWorld;
-use bob_engine::runtime::ecs::core_components::Transform;
+use bob_engine::runtime::ecs::template;
 use bob_engine::runtime::math::Float2;
 use bob_engine::runtime::rendering::BatchHandle;
 use bob_engine::runtime::rendering::PipelineKey;
@@ -20,6 +15,8 @@ use crate::units::martian_trooper;
 use std::sync::Arc;
 
 pub struct Spawner {
+    counter: f32,
+    marshian_template: Arc<dyn Template>,
     pub martian_sprite: usize,
     pub martian_binder: SpriteSheetBinder,
 }
